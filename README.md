@@ -111,8 +111,8 @@ make start-aj
 
 This spins up two services:
 
-1. **open-api** -- downloads your OpenAPI spec and converts it to `.jmx` test plans
-2. **jmeter** -- executes the generated test plans and outputs results
+1. **open-api** -- downloads your OpenAPI spec to `apache-jmeter/input/open-api.yaml` and converts it to `.jmx` test plans in `apache-jmeter/output/`
+2. **jmeter** -- runs `apache-jmeter/input/<name>.jmx` for each name in `TARGET_API_NAMES` and outputs results
 
 Configure in `docker-compose.aj.yaml`:
 
@@ -124,8 +124,8 @@ TARGET_DOCS_URL: "http://host.docker.wsl:8080/docs.yaml"
 TARGET_API_NAMES: "Api1,Api2,Api3"
 ```
 
-- Input files (`.jmx`) go in `apache-jmeter/input/`
-- Results (CSV + HTML reports) appear in `apache-jmeter/output/`
+- Test plans (`.jmx`) that `jmeter` runs must be in `apache-jmeter/input/`; move the generated plans there from `apache-jmeter/output/`
+- Results (`<name>-test.csv` plus an HTML report in `<name>/`) appear in `apache-jmeter/output/`
 
 ### HTTP/2 Load Testing (h2load)
 
@@ -171,10 +171,10 @@ Edit the `test_cases` list in the script to define your own tests.
 Analyze JMeter CSV output for throughput and response time statistics:
 
 ```bash
-python3 apache-jmeter/result_describer
+cd apache-jmeter && python3 result_describer
 ```
 
-Edit the script to point to your CSV file. It outputs:
+Edit the script to point to your CSV file. The path in it (`output/your csv`) is relative to the working directory, so run it from `apache-jmeter/`. It outputs:
 
 - Total executions
 - Throughput (requests/second)
