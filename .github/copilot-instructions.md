@@ -91,7 +91,7 @@ After running a testing configuration, verify it:
   - **WORKAROUND**: Use `docker compose` commands directly, ignore Makefile targets
   
 - **Network Connectivity**: Docker builds may fail in restricted environments
-  - **WORKAROUND**: Pre-built images may be available, or run in environment with full internet access
+  - **WORKAROUND**: Run in an environment with full internet access (all three load generators build their images locally)
   
 - **Prometheus Configuration**: Contains placeholder hostnames (`your-api1.com`, `your-api2.com`) causing scrape failures on startup
   - **EXPECTED**: Prometheus container will start but metrics scraping will fail until `prometheus/config.yaml` is updated with real targets; Grafana UI will still work
@@ -149,7 +149,7 @@ boss/
 
 ### Environment Variables for Testing
 Modify these in docker-compose files for your target APIs:
-- `WSL_GATEWAY`: WSL2 host gateway IP (auto-detected by Makefile)
+- `WSL_GATEWAY`: WSL2 host gateway IP. Not set in the compose files: they read it from the shell, so export it as shown above or let the Makefile set it
 - `TARGET_URL`: Base URL for API testing (ab, h2load)
 - `TARGET_RELATIVE_PATH`: API endpoint path (ab, h2load)
 - `REQUESTS_HEADER`: Custom HTTP header for requests (ab, h2load)
