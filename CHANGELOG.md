@@ -22,6 +22,14 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-09
+
+### Changed
+
+- changed the Docker base image `alpine` from `3.24.4` to `3.25.0`
+- corrected `README.md` to run `result_describer` from `apache-jmeter/` and to state that `jmeter` runs the plans in `apache-jmeter/input/`, and fixed the `WSL_GATEWAY` and pre-built image claims in `.github/copilot-instructions.md`
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.5.6] - 2026-11-16
 
 ### Changed
