@@ -22,6 +22,17 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+
+### Changed
+
+- changed the Docker base image `alpine` from `3.25.0` to `3.25.1`
+- changed the Docker base image `openapitools/openapi-generator-cli` from `v6.0.1` to `v7.28.0`
+
 ## [0.5.7] - 2026-12-09
 
 ### Changed
