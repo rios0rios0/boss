@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'changed the Docker base image `openapitools/openapi-generator-cli` from `v6.0.1` to `v7.28.0`'
-time: '2026-12-17T09:04:35.056603579Z'
