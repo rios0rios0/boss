@@ -1,4 +1,4 @@
-FROM openapitools/openapi-generator-cli:v7.28.0@sha256:249e571fca62e542534772bbc20a9f9f76bccedd3632c865a9c12a0450cbfb30
+FROM openapitools/openapi-generator-cli:v7.29.0@sha256:78b78e238fabfed5bc9359acad3c91e8fe4b88b771a8abb89a4fc34c9dabb6da
 
 WORKDIR /
 COPY open-api.entrypoint.sh entrypoint.sh
