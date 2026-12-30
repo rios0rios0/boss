@@ -22,6 +22,12 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-30
+
+### Changed
+
+- changed the Docker base image `openapitools/openapi-generator-cli` from `v7.28.0` to `v7.29.0`
+
 ## [0.6.0] - 2026-12-23
 
 ### Added
